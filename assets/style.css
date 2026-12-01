@@ -100,6 +100,9 @@ body.intro .vline{animation:introFade .4s ease backwards;animation-delay:calc(.6
 @keyframes introSide{from{opacity:0;transform:translateX(-10px)}}
 @keyframes introFade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){ body.intro #mtitle,body.intro #mintro,body.intro .sbtn,body.intro .vline{animation:none} }
+/* 블로그 글꼴: 마루 부리 — MaruBuri-Regular.ttf 를 이 CSS 파일과 같은 폴더(assets)에 둠. 본문 박스(제목·날짜·본문)와 글 목록 카드에 적용 */
+@font-face{font-family:'MaruBuri';src:url("MaruBuri-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+.article,.card{font-family:'MaruBuri',system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Nanum Gothic",sans-serif}
 
 /* ================= Blog ================= */
 /* 배경 블러: 기존 화면 위에 덮는 베일(backdrop-filter)이 서서히 흐려지며 어두워짐 */
