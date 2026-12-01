@@ -102,6 +102,7 @@ body.intro .vline{animation:introFade .4s ease backwards;animation-delay:calc(.6
 @media (prefers-reduced-motion:reduce){ body.intro #mtitle,body.intro #mintro,body.intro .sbtn,body.intro .vline{animation:none} }
 /* 블로그 글꼴: 마루 부리 — MaruBuri-Regular.ttf 를 이 CSS 파일과 같은 폴더(assets)에 둠. 본문 박스(제목·날짜·본문)와 글 목록 카드에 적용 */
 @font-face{font-family:'MaruBuri';src:url("MaruBuri-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'MaruBuri';src:url("MaruBuri-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
 .article,.card{font-family:'MaruBuri',system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Nanum Gothic",sans-serif}
 
 /* ================= Blog ================= */
@@ -217,7 +218,7 @@ body.blogmode #home,body.blogmode #bhead{animation:fadeIn .56s ease .21s backwar
 .article ::selection,.article::selection{background-color:rgba(255,255,255,.22)}   /* 선택 색: 파랑 대신 반투명 회색(글자색은 그대로) */
 .article ::-moz-selection,.article::-moz-selection{background-color:rgba(255,255,255,.22)}
 .article h1{margin:.5em 0 1.2em;font-weight:400;font-size:clamp(24px,2.6vw,40px);letter-spacing:.04em;line-height:1.3}
-.content{font-weight:300;line-height:1.95;font-size:clamp(14px,1.2vw,18px)}
+.content{font-weight:400;line-height:1.95;font-size:clamp(14px,1.2vw,18px)}
 .content p{margin:0 0 1.2em;white-space: pre-wrap;tab-size:4}
 .content img{display:block;max-width:100%;margin:1.4em 0;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
 .content h1,.content h2,.content h3,.content h4,.content h5,.content h6{font-weight:400;letter-spacing:.03em;line-height:1.4;margin:1.8em 0 .7em}
