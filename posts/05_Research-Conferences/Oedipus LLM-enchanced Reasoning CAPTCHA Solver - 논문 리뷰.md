@@ -1,7 +1,13 @@
 # Oedipus: LLM-enchanced Reasoning CAPTCHA Solver - 논문 리뷰
 
-CAPTCHA는 Completely Automated Public Turing test to tell Computers and Humans Apart의 약자로, 컴퓨터와 사람을 구분하는 완전히 자동화된 공개 튜링 테스트이다. 주로 웹에서 봇과 사람을 구분하기 위해 많이 사용되며, 일부 게임에서 활용되기도 한다. 우리가 웹서핑을 하다가 종종 마주치는 ‘로봇이 아닙니까?’, ‘신호등 타일을 모두 고르세요’가 바로 그것이다.
+  CAPTCHA는 Completely Automated Public Turing test to tell Computers and Humans Apart의 약자로, 컴퓨터와 사람을 구분하는 완전히 자동화된 공개 튜링 테스트이다. 주로 웹에서 봇과 사람을 구분하기 위해 많이 사용되며, 일부 게임에서 활용되기도 한다. 우리가 웹서핑을 하다가 종종 마주치는 ‘로봇이 아닙니까?’, ‘신호등 타일을 모두 고르세요’가 바로 그것이다.
   과거에 사람들은 ‘기계가 할 수 있는 일’과 ‘사람만이 할 수 있는 일’을 구분해왔다. 그림 그리기, 작곡하기, 시 쓰기는 사람만이 할 수 있는 일로 여겨졌다. 하지만 인공지능의 등장은 그 예상을 완전히 뒤집었고, 현재의 AI는 몇백 년간 풀리지 않았던 수학 난제마저 하루아침에 풀어버리는 지경이다. 이런 상황에서, 과연 CAPTCHA는 AI로부터 안전할까? 그 질문에 대한 답을 알아보기 위해 이 논문을 리뷰해보게 되었다.
+
+논문 정보
+- 제목: [Oedipus: LLM-enchanced Reasoning CAPTCHA Solver](https://dl.acm.org/doi/10.1145/3719027.3744872)
+- 저자: Gelei Deng, Haoran Ou, Yi Liu, Jie Zhang, Tianwei Zhang, Yang Liu
+- 게재 날짜: 2025.11.22
+- 게재 학회: ACM CCS '25
 
 ---
 
