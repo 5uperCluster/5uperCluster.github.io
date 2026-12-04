@@ -64,7 +64,7 @@
 
 ### **MPG(Mutated Prompt Generator)**
 
-  ****앞서 설명했듯, AI에 대한 공격은 쉽게, 다양하게 변형이 나올 수 있다. MPG는 확인된 공격 페이로드를 입력받으면 그 공격의 변형을 생성하고, 그 결과로 남아 있는 공격 가능 표면(residual exploitable surface)을 측정한 지도를 출력하는 프레임워크이다. 입력으로 쓰이는 공격은 UPIA와 IPIA 두 종류로 나뉜다.
+  앞서 설명했듯, AI에 대한 공격은 쉽게, 다양하게 변형이 나올 수 있다. MPG는 확인된 공격 페이로드를 입력받으면 그 공격의 변형을 생성하고, 그 결과로 남아 있는 공격 가능 표면(residual exploitable surface)을 측정한 지도를 출력하는 프레임워크이다. 입력으로 쓰이는 공격은 UPIA와 IPIA 두 종류로 나뉜다.
 
 - UPIA(User Prompt Injection Attack): 사용자 본인이 악의적인 공격자인 경우로, 흔히 말하는 탈옥이 여기에 해당한다. 앞서 설명한 일반적인 프롬프트 인젝션에 해당한다.
 - IPIA(Indirect Prompt Injection Attack): 사용자의 발화는 정상이고, 모델에 함께 제공되는 문서에 악성 페이로드가 들어 있는 경우이다. 앞서 설명한 간접 프롬프트 인젝션에 해당한다.
