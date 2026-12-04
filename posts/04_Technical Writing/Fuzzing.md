@@ -36,6 +36,18 @@ Test Case Generator 입력 생성 → Server 전달 → Server가 Worker에 전�
 - **Guided-based Fuzzing**: Coverage-guided Fuzzing, Feedback-driven Fuzzing이라고도 불리며, 입력값으로 테스트 실행 후 얻은 커버리지, 경로 정보, 실행 결과를 받아와 다음 테스트 케이스 생성에 반영한다. 프로그램 작동에서 새로운 분기 경로에 도달했는지 여부로 입력을 평가하고, 최대한 많은 경로를 보며 프로그램 구석구석 확인할 수 있도록 입력값을 점진적으로 발전시킨다. 효과적인 취약점 탐지에 매우 유리하다.
 대표적인 도구로는 AFL(Edge Coverage 기반), Winafl, libFuzzer, Honggfuzz, Syzkaller 등이 있다.
 
+### 실행해도 정상 종료되어 잘 드러나지 않는 취약점은?
+
+  Fuzzing은 프로그램의 실행과 실행 결과를 분석하는데, Fuzzer가 만들어낸 Input이 프로그램에 오류를 발생시킨다고 하더라도 정상 종료가 되며 겉으로 잘 드러나지 않을 가능성이 있다. 예를 들면, 프로그램의 어떤 취약점이 메모리를 잘못된 방식으로 변경하여 Overflow가 발생해 할당된 메모리를 넘어서는 경우가 발생하거나, 변수에 의도한 값과 다른 값이 저장될 수 있다. 하지만 이 상태에서 오류가 발생한 변수를 사용하지 않고 프로그램이 끝난다면, 정상 종료가 되어 취약점을 발견하지 못하고 넘어갈 우려가 있다. 이를 대응하기 위한 기술이 필요하다.
+
+#### Sanitizer
+
+  Sanitizer는 프로그램의 메모리 오류나 예상치 못한 동작을 탐지하는 도구이다. 앞선 예시에서 Overflow가 발생해도 프로그램이 정상적으로 종료된 이유는, 일반적인 프로그램에는 메모리 사이에 Padding이 존재하여 크지 않은 Overflow가 발생해도 다른 메모리 영역에는 영향을 주지 않기 때문이다. 이때, Sanitizer로 버퍼 앞, 뒤에 Redzone(변경, 침범되면 크래시를 발생시킴)을 두어, 잘 드러나지 않는 취약점을 잡을 수 있다.
+
+#### Differential Fuzzing
+
+  하지만, Overflow가 발생하지 않고 단순히 값만 변경된 것이라면 Sanitizer로 다 찾기는 한계가 있다. 이럴 때는 Differential Fuzzing(차분 퍼징)을 활용할 수 있다. Differential Fuzzing은 Fuzzer가 생성한 동일한 Input을 타깃이 되는 구현체와 비교 대상 구현체(레퍼런스, 타깃의 이전 버전 등)에 동시에 넣고, 결과의 차이를 비교한다. 이때 비교 대상과 크게 차이나는 내부 상태를 보인다면, 이를 취약점으로 보고 대응할 수 있게 된다.
+
 ---
 
 ### 정리
@@ -55,3 +67,7 @@ Generation-based: 입력 형식에 맞춰 새로 생성
 Coverage-guided: 실행 경로 정보를 활용해 입력을 개선
 
 Fuzzer 구성: Server(과정 조율), Generator(입력 생성), Worker(입력 실행), Logger(결과 기록)
+
+Sanitizer: 메모리 오류를 탐지하는 도구, 메모리 취약점이 존재해도 정상 종료되는 케이스를 잡아낸다.
+
+Differential Fuzzing: 타깃과 비교 대상을 정해 동일한 입력값에 대해 차이를 분석한다.
